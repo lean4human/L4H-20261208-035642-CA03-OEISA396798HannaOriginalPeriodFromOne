@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+      "clause": "source-equation",
+      "conclusion": "Existence and uniqueness identify the quantified series with the single series in the manuscript.",
+      "definitions": "PowerSeries ℤ and PowerSeries.X implement the ordinary integer series ring and the variable.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "Zero constant term and the fixed-point equation are the exact normalized conditions of %F (1.a).",
+      "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+      "quantifiers": "The target quantifies over every series satisfying the fixed-point equation and zero constant term.",
+      "scope_and_credit": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes. Paul D. Hanna entered the conjecture in OEIS revision #3 on June 16, 2026. Dev D. Goyal’s October 2026 preprint, §1.2 and Corollary 3.2, records the counterexample and proves the period with the starting index changed to 2. The preprint credits ChatGPT (OpenAI, GPT-6 Pro reasoning) for the proofs and Lean formalization and Claude Opus 5.5 for checking and preparing the current exposition. Goyal directed the work and takes responsibility for the paper. The Lean4Human adaptation uses TrureTuring’s Apache-2.0 fixed-point construction and power-series lemmas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+      "clause": "composition",
+      "conclusion": "The equation uses composition counts 4 and 5.",
+      "definitions": "The zeroth iterate is X. Each successor substitutes A into the previous iterate. The multiplication in the source equation is ordinary series multiplication.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "The zero constant term makes each substitution of A well-defined.",
+      "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+      "quantifiers": "The recursion is defined for every natural iteration count.",
+      "scope_and_credit": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes. Paul D. Hanna entered the conjecture in OEIS revision #3 on June 16, 2026. Dev D. Goyal’s October 2026 preprint, §1.2 and Corollary 3.2, records the counterexample and proves the period with the starting index changed to 2. The preprint credits ChatGPT (OpenAI, GPT-6 Pro reasoning) for the proofs and Lean formalization and Claude Opus 5.5 for checking and preparing the current exposition. Goyal directed the work and takes responsibility for the paper. The Lean4Human adaptation uses TrureTuring’s Apache-2.0 fixed-point construction and power-series lemmas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+      "clause": "residue-block",
+      "conclusion": "The first two offsets give residue 1 and the other two give 5, as in the frozen manuscript.",
+      "definitions": "Natural subtraction n - 1 gives the offset for positive n. Modulo 4 gives 0, 1, 2 or 3.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "The period statement supplies n ≥ 1.",
+      "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+      "quantifiers": "The residue function applies at every admitted natural coefficient index.",
+      "scope_and_credit": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes. Paul D. Hanna entered the conjecture in OEIS revision #3 on June 16, 2026. Dev D. Goyal’s October 2026 preprint, §1.2 and Corollary 3.2, records the counterexample and proves the period with the starting index changed to 2. The preprint credits ChatGPT (OpenAI, GPT-6 Pro reasoning) for the proofs and Lean formalization and Claude Opus 5.5 for checking and preparing the current exposition. Goyal directed the work and takes responsibility for the paper. The Lean4Human adaptation uses TrureTuring’s Apache-2.0 fixed-point construction and power-series lemmas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+      "clause": "period-range",
+      "conclusion": "Integer divisibility of the difference by 8 is the requested coefficient congruence.",
+      "definitions": "PowerSeries.coeff n A extracts the integer coefficient in degree n.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+      "hypotheses": "The assertion is over the normalized fixed-point series A.",
+      "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+      "quantifiers": "The quantifier covers every natural n ≥ 1.",
+      "scope_and_credit": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes. Paul D. Hanna entered the conjecture in OEIS revision #3 on June 16, 2026. Dev D. Goyal’s October 2026 preprint, §1.2 and Corollary 3.2, records the counterexample and proves the period with the starting index changed to 2. The preprint credits ChatGPT (OpenAI, GPT-6 Pro reasoning) for the proofs and Lean formalization and Claude Opus 5.5 for checking and preparing the current exposition. Goyal directed the work and takes responsibility for the paper. The Lean4Human adaptation uses TrureTuring’s Apache-2.0 fixed-point construction and power-series lemmas.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c72008cda487b17f47a9f0441afa1ae351118a6eb7c183abfb435af0c4a7257f",
+  "repository": "lean4human/L4H-20261208-035642-CA03-OEISA396798HannaOriginalPeriodFromOne",
+  "reviewer_operation": "site-review-MwosC_0rn47HksXsAL06CKCAL-mhRYsPg2br3asN1ZQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes. Goyal §1.2 and Corollary 3.2 distinguish the literal counterexample from the corrected statement. The frozen target records the assertion whose truth Hanna originally proposed.",
+  "source_digest": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0",
+  "target_id": "proposition"
+}
