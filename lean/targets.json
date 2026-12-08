@@ -24,6 +24,30 @@
           "value": "周期起点决定猜想在各次数预言的余数。这个问题要求用自指方程确定的系数检验原文给出的周期位置。"
         }
       },
+      "review": {
+        "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+        "correspondence": {
+          "conclusion": "The original block is aligned at n = 1 and expressed as divisibility by 8 of the coefficient minus its prescribed residue.",
+          "correspondence": "Both frozen translations and the Lean target agree on the ring, fixed point, composition, ordinary product, modulus, starting index and full range.",
+          "definitions": "OEIS %F specifies composition and (1.a) gives the defining equation. The recursion substitutes A into the previous iterate.",
+          "hypotheses": "The integer series starts in degree 1 with coefficient 1. The zero constant term and equation in Lean force that same normalization.",
+          "reviewer": "site-review-MwosC_0rn47HksXsAL06CKCAL-mhRYsPg2br3asN1ZQ",
+          "scope": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes.",
+          "source_statement": "OEIS A396798 revision #3 first COMMENTS insertion: “Conjecture: a(n) = [1,1,5,5] repeating (mod 8) for n >= 1.” Revision #13 changes the lower bound to 2."
+        },
+        "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "domains": "The fixed point is in ℤ[[X]]. Lean natural indices with 1 ≤ n cover all positive integer indices.",
+        "evidence": {
+          "audit_sha256": "a4d6758bc9386e19fece47eb1f162efaa7d463889bf08b5969593a2e1525b522",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c72008cda487b17f47a9f0441afa1ae351118a6eb7c183abfb435af0c4a7257f"
+        },
+        "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+        "preparer": "site-publication-ac0554f3b785e92776976e9bbfa154a2c864a84e",
+        "reviewer": "site-review-MwosC_0rn47HksXsAL06CKCAL-mhRYsPg2br3asN1ZQ",
+        "source_sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0",
+        "target_digest": "84e0f89a9f79a7bff83d88c0e590bcf9e8b1e67138706646521b7fed5c4c4f10"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ac0554f3b785e92776976e9bbfa154a2c864a84e",
         "sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84e0f89a9f79a7bff83d88c0e590bcf9e8b1e67138706646521b7fed5c4c4f10"
     }
   }

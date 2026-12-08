@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(X)$ be the unique ordinary formal power series in $\\mathbb Z[[X]]$ with $A(0)=0$ satisfying\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$",
+      "id": "source-equation",
+      "lean_fragment": "∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + oeisA396798OriginalIterate A 4 * oeisA396798OriginalIterate A 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A^{\\circ 0}=X$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for every integer $k\\ge 0$. The dot denotes the ordinary Cauchy product of series.",
+      "id": "composition",
+      "lean_fragment": "| 0 => PowerSeries.X\n  | k + 1 => (oeisA396798OriginalIterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus for every $n\\ge 1$ the proposed residue is $1$ if $(n-1)\\bmod 4$ is $0$ or $1$, and $5$ if it is $2$ or $3$.",
+      "id": "residue-block",
+      "lean_fragment": "if (n - 1) % 4 < 2 then 1 else 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, write $a(n)=[X^n]A$. Do the residues $a(1),a(2),a(3),\\ldots$ modulo $8$ repeat the block $1,1,5,5$ from $n=1$? Thus for every $n\\ge 1$ the proposed residue is $1$ if $(n-1)\\bmod 4$ is $0$ or $1$, and $5$ if it is $2$ or $3$.",
+      "id": "period-range",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → (8 : ℤ) ∣ PowerSeries.coeff n A - oeisA396798OriginalResidue n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac0554f3b785e92776976e9bbfa154a2c864a84e",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the full coefficient congruence with the original alignment at degree 1.",
+      "credit": "Paul D. Hanna entered the conjecture in OEIS revision #3 on June 16, 2026. Dev D. Goyal’s October 2026 preprint, §1.2 and Corollary 3.2, records the counterexample and proves the period with the starting index changed to 2. The preprint credits ChatGPT (OpenAI, GPT-6 Pro reasoning) for the proofs and Lean formalization and Claude Opus 5.5 for checking and preparing the current exposition. Goyal directed the work and takes responsibility for the paper. The Lean4Human adaptation uses TrureTuring’s Apache-2.0 fixed-point construction and power-series lemmas.",
+      "motivation": "Hanna’s conjecture asks how the coefficients forced by the composition equation behave modulo 8.",
+      "statement": "Let $A(X)$ be the unique ordinary formal power series in $\\mathbb Z[[X]]$ with $A(0)=0$ satisfying\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$\nFor each $n\\ge 1$, write $a(n)=[X^n]A$. Do the residues $a(1),a(2),a(3),\\ldots$ modulo $8$ repeat the block $1,1,5,5$ from $n=1$? Thus for every $n\\ge 1$ the proposed residue is $1$ if $(n-1)\\bmod 4$ is $0$ or $1$, and $5$ if it is $2$ or $3$.",
+      "title": "Hanna’s original modulo 8 conjecture for OEIS A396798 from n = 1"
+    },
+    "zh": {
+      "contribution": "目标保留首版从一次项开始的完整系数同余命题。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月 16 日在 OEIS 第 3 号修订中提出猜想。Dev D. Goyal 的 2026 年 10 月预印本第 1.2 节和推论 3.2 给出反例并证明起点更正为 2 的周期。预印本将证明和 Lean 形式化归功于 ChatGPT（OpenAI，GPT-6 Pro reasoning），将复核和现稿写作归功于 Claude Opus 5.5。Goyal 主导该工作并对论文负责。Lean4Human 的适配使用 TrureTuring 依 Apache-2.0 授权的不动点构造与幂级数引理。",
+      "motivation": "Hanna 的猜想询问复合方程所确定的系数模 8 呈现何种规律。",
+      "statement": "设 $A(X)$ 是 $\\mathbb Z[[X]]$ 中满足 $A(0)=0$ 和下式的唯一普通形式幂级数。\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$\n对每个 $n\\ge 1$，记 $a(n)=[X^n]A$。$a(1),a(2),a(3),\\ldots$ 模 $8$ 的余数是否从 $n=1$ 开始按 $1,1,5,5$ 循环？也就是说，对任意 $n\\ge 1$，当 $(n-1)\\bmod 4$ 为 $0$ 或 $1$ 时，猜想的余数为 $1$。当它为 $2$ 或 $3$ 时，猜想的余数为 $5$。",
+      "title": "Hanna 对 OEIS A396798 从 n = 1 开始的模 8 原猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-035642-CA03-OEISA396798HannaOriginalPeriodFromOne",
+  "review_scope": {
+    "boundary_cases": "Degrees 1 and 2 require residue 1. Degree 3 requires residue 5 in revision #3 and has coefficient 9, hence residue 1. Revision #13 starts the block at degree 2, so its degree 3 residue is 1.",
+    "correspondence": {
+      "conclusion": "The original block is aligned at n = 1 and expressed as divisibility by 8 of the coefficient minus its prescribed residue.",
+      "correspondence": "Both frozen translations and the Lean target agree on the ring, fixed point, composition, ordinary product, modulus, starting index and full range.",
+      "definitions": "OEIS %F specifies composition and (1.a) gives the defining equation. The recursion substitutes A into the previous iterate.",
+      "hypotheses": "The integer series starts in degree 1 with coefficient 1. The zero constant term and equation in Lean force that same normalization.",
+      "reviewer": "site-review-MwosC_0rn47HksXsAL06CKCAL-mhRYsPg2br3asN1ZQ",
+      "scope": "The target covers the original first conjecture for A itself, over every n ≥ 1. This exact alignment was recorded by Hanna in OEIS revision #3. The corrected first conjecture and the seven iterate conjectures each have separate scopes.",
+      "source_statement": "OEIS A396798 revision #3 first COMMENTS insertion: “Conjecture: a(n) = [1,1,5,5] repeating (mod 8) for n >= 1.” Revision #13 changes the lower bound to 2."
+    },
+    "dependencies": "Mathlib.RingTheory.PowerSeries.Substitution supplies the power-series and substitution operations in the target. The target contains the original proposition alone. The checked counterexample separately uses fixed TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "domains": "The fixed point is in ℤ[[X]]. Lean natural indices with 1 ≤ n cover all positive integer indices.",
+    "nonvacuity": "Goyal’s Lemma 4.1 applies to the normalized series over the integers at r = 4. The Lean audit constructs the fixed point and proves its uniqueness by coefficientwise stabilization and contraction. The equation and the zero constant term force the linear coefficient to be 1.",
+    "preparer": "site-publication-ac0554f3b785e92776976e9bbfa154a2c864a84e",
+    "reviewer": "site-review-MwosC_0rn47HksXsAL06CKCAL-mhRYsPg2br3asN1ZQ",
+    "source_sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0",
+    "target_digest": "84e0f89a9f79a7bff83d88c0e590bcf9e8b1e67138706646521b7fed5c4c4f10"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396798, revision #3 (16 June 2026), COMMENTS, first conjecture. Revision #13 records the change from n ≥ 1 to n ≥ 2. The defining series and composition convention are in %F and (1.a).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the original conjecture in June 2026. Dev D. Goyal’s October 2026 preprint gives the counterexample a(3) = 9 and proves the corrected statement beginning at n = 2. The preprint credits ChatGPT (OpenAI, GPT-6 with Pro reasoning) with the proofs and Lean formalization and Claude Opus 5.5 with checking the proofs and writing the current version. Goyal directed the work and is responsible for the paper. The Lean4Human disproof candidate derives the low coefficients from the source equation and uses the pinned TrureTuring series construction and generic lemmas for formal power series.",
+    "revision": "ac0554f3b785e92776976e9bbfa154a2c864a84e",
+    "sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0"
+  },
+  "source_digest": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0",
+  "sources": {
+    "README.md": {
+      "sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\n/-- Iteration by substitution, with the identity series at step zero. -/\nnoncomputable def oeisA396798OriginalIterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => PowerSeries.X\n  | k + 1 => (oeisA396798OriginalIterate A k).subst A\n\n/-- The period 1, 1, 5, 5 beginning at n = 1. -/\ndef oeisA396798OriginalResidue (n : ℕ) : ℤ :=\n  if (n - 1) % 4 < 2 then 1 else 5\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, PowerSeries.constantCoeff A = 0 →\n    A = PowerSeries.X + oeisA396798OriginalIterate A 4 * oeisA396798OriginalIterate A 5 →\n    ∀ n : ℕ, 1 ≤ n → (8 : ℤ) ∣ PowerSeries.coeff n A - oeisA396798OriginalResidue n\n",
+    "state": "preparing",
+    "target_digest": "84e0f89a9f79a7bff83d88c0e590bcf9e8b1e67138706646521b7fed5c4c4f10"
+  },
+  "target_id": "proposition"
+}
