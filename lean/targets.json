@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-035642-CA03-OEISA396798HannaOriginalPeriodFromOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(X)$ be the unique ordinary formal power series in $\\mathbb Z[[X]]$ with $A(0)=0$ satisfying\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$\nFor each $n\\ge 1$, write $a(n)=[X^n]A$. Do the residues $a(1),a(2),a(3),\\ldots$ modulo $8$ repeat the block $1,1,5,5$ from $n=1$? Thus for every $n\\ge 1$ the proposed residue is $1$ if $(n-1)\\bmod 4$ is $0$ or $1$, and $5$ if it is $2$ or $3$.",
+          "title": "Hanna’s original modulo 8 conjecture for OEIS A396798 from n = 1",
+          "value": "The literal starting index determines the residue predicted at each degree. Testing that alignment connects the proposed period to coefficients forced by the self-referential equation."
+        },
+        "zh": {
+          "statement": "设 $A(X)$ 是 $\\mathbb Z[[X]]$ 中满足 $A(0)=0$ 和下式的唯一普通形式幂级数。\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$\n对每个 $n\\ge 1$，记 $a(n)=[X^n]A$。$a(1),a(2),a(3),\\ldots$ 模 $8$ 的余数是否从 $n=1$ 开始按 $1,1,5,5$ 循环？也就是说，对任意 $n\\ge 1$，当 $(n-1)\\bmod 4$ 为 $0$ 或 $1$ 时，猜想的余数为 $1$。当它为 $2$ 或 $3$ 时，猜想的余数为 $5$。",
+          "title": "Hanna 对 OEIS A396798 从 n = 1 开始的模 8 原猜想",
+          "value": "周期起点决定猜想在各次数预言的余数。这个问题要求用自指方程确定的系数检验原文给出的周期位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, revision #3 (16 June 2026), COMMENTS, first conjecture. Revision #13 records the change from n ≥ 1 to n ≥ 2. The defining series and composition convention are in %F and (1.a).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the original conjecture in June 2026. Dev D. Goyal’s October 2026 preprint gives the counterexample a(3) = 9 and proves the corrected statement beginning at n = 2. The preprint credits ChatGPT (OpenAI, GPT-6 with Pro reasoning) with the proofs and Lean formalization and Claude Opus 5.5 with checking the proofs and writing the current version. Goyal directed the work and is responsible for the paper. The Lean4Human disproof candidate derives the low coefficients from the source equation and uses the pinned TrureTuring series construction and generic lemmas for formal power series.",
+        "revision": "ac0554f3b785e92776976e9bbfa154a2c864a84e",
+        "sha256": "405bd35a6a3c98f3c93e3cb0473f84e30a7d7b1ede88a752ea65d7e2e0220bc0"
+      },
+      "state": "preparing",
+      "target_digest": "84e0f89a9f79a7bff83d88c0e590bcf9e8b1e67138706646521b7fed5c4c4f10"
+    }
+  }
 }
